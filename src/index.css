@@ -1,0 +1,137 @@
+
+/* BEM Methodology Implementation */
+
+/* Block: Layout */
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #f4f7f6;
+  font-family: 'Inter', sans-serif;
+}
+
+.layout__header {
+  background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+  color: white;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.layout__main {
+  flex: 1;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 2rem;
+}
+
+@media (max-width: 1024px) {
+  .layout__main {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layout__footer {
+  background-color: #2d3748;
+  color: #a0aec0;
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* Block: Card */
+.card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.card--padding {
+  padding: 1.5rem;
+}
+
+.card__title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #2d3748;
+}
+
+/* Block: Map-Container */
+.map-container {
+  height: 500px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+}
+
+/* Block: Analytics */
+.analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.analytics__item {
+  background: white;
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+/* Block: Filter-Bar */
+.filter-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.filter-bar__label {
+  font-weight: 500;
+}
+
+.filter-bar__select {
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  border: 1px solid #cbd5e0;
+  background: white;
+}
+
+/* Block: Crime-Marker (Custom Leaflet popup styling) */
+.crime-popup__type {
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.crime-popup__severity {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+
+.crime-popup__severity--low { background-color: #c6f6d5; color: #22543d; }
+.crime-popup__severity--medium { background-color: #feebc8; color: #744210; }
+.crime-popup__severity--high { background-color: #fed7d7; color: #822727; }
+
+.crime-popup__description {
+  margin: 0.5rem 0;
+  color: #4a5568;
+  font-size: 0.9rem;
+}
+
+.crime-popup__meta {
+  font-size: 0.75rem;
+  color: #718096;
+  border-top: 1px solid #edf2f7;
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
